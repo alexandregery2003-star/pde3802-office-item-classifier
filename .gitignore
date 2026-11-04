@@ -1,0 +1,15 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Training outputs and model weights
+runs/
+*.pt
+
+# Dataset images
+dataset/train/
+dataset/val/
+dataset/test/
