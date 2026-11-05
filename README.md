@@ -228,7 +228,7 @@ The dataset images, cleaned dataset and selected model weights are not committed
 
 The software performs object recognition but does not control a physical robot.
 
-Performance differs between object classes, particularly mice and notebooks. The dataset is also imbalanced, and a complete check for duplicate or near-duplicate images between splits has not yet been performed.
+Performance differs between object classes, particularly mice and notebooks. The dataset is also imbalanced. A SHA-256 comparison of all 12,311 images found no exact duplicates between the training, validation and test sets. However, visually similar images, resized copies and augmented versions of the same original image have not yet been checked.
 
 Further testing with new images and different environments would be needed to establish how well the model generalises.
 

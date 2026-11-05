@@ -154,7 +154,7 @@ The number of examples varies considerably between classes, particularly for mic
 
 Some annotations originally used segmentation polygons, requiring conversion into detection bounding boxes.
 
-A full check for duplicate or near-duplicate images between the dataset splits has not yet been completed. This means that possible overlap between training and test images cannot currently be ruled out.
+All 12,311 images were compared using SHA-256 hashes. No exact duplicate files were found between the training, validation and test sets. However, this does not rule out visually similar images, resized copies or augmented versions of the same original image.
 
 The evaluation was performed using the supplied test split. Further testing with independently collected office images would provide a better indication of how well the model performs outside the original dataset.
 

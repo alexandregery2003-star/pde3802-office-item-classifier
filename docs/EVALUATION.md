@@ -136,7 +136,7 @@ The classification accuracy and macro-F1 were calculated using the single-object
 
 The test dataset also contains fewer examples of certain classes, particularly mice and staplers. Performance estimates for those objects are consequently based on relatively small samples.
 
-In addition, the evaluation used the supplied test split. A separate check for image overlap or near-duplicates between the training and test splits has not yet been completed.
+An additional dataset check was carried out using SHA-256 hashes to identify identical image files across the training, validation and test sets. All 12,311 images were examined, and no exact duplicates were found between any two splits. However, this check does not identify visually similar images, resized copies or augmented versions of the same original image. These remain possible sources of data leakage and would require further investigation.
 
 The webcam tests showed that the interface works, but systematic testing under different lighting conditions, distances, backgrounds and camera angles would be needed before using the model in a physical robotic system.
 
