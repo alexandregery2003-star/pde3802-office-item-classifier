@@ -9,7 +9,7 @@ __pycache__/
 runs/
 *.pt
 
-# Dataset images
+# Dataset images and annotations
 dataset/train/
-dataset/val/
+dataset/valid/
 dataset/test/
