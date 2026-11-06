@@ -16,7 +16,6 @@ Examples
   python predict.py                                                  # interactive menu
   python predict.py --model det.pt --source camera                   # box tracks the item
   python predict.py --model det.pt --classifier cls.pt --source camera
-  python predict.py --model cls.pt --source camera                   # fixed guide box
   python predict.py --model det.pt --source camera --windowed        # small window instead of fullscreen
   python predict.py --model det.pt --source photo.jpg --show
   python predict.py --model cls.pt --source test_images/ --csv results.csv
@@ -279,7 +278,6 @@ def run_camera(pipe, args):
         sys.exit(f"Could not open camera {args.camera}. Try --camera 1, close other apps "
                  "using the webcam (Zoom/Teams), and check camera permissions.")
 
-    # Ask for a sharper picture so fullscreen does not look blurry (the camera uses the closest size it supports)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, args.width)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, args.height)
     cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_NORMAL)

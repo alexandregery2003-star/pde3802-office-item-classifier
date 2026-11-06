@@ -29,9 +29,7 @@ The program will classify eight office items:
 
 ## Project Structure
 
-- `src/` - Training, prediction and evaluation scripts
 - `dataset/` - Training, validation and testing images
-- `models/` - Saved classification models
 - `results/` - Evaluation results and confusion matrix
 - `docs/` - Project documentation
 - `DATASET_CARD.md` - Dataset sources and preparation details
@@ -42,8 +40,8 @@ The repository structure has been created. Dataset preparation, model training, 
 
 ## Assessment Requirements
 
-The final program must:
 
+The final program must:
 - Accept an image file or live camera input.
 - Predict one of the eight office item classes.
 - Display the predicted class and confidence score.

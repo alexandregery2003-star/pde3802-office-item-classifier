@@ -1,6 +1,11 @@
-ultralytics
-opencv-python
+# Core (YOLOv8 + image handling)
+ultralytics>=8.0
+opencv-python>=4.8
 numpy
-scikit-learn
-matplotlib
-Pillow
+pyyaml
+matplotlib      # confusion-matrix image in evaluate.py
+
+# PyTorch is installed automatically with ultralytics (CPU build on Windows).
+# For an NVIDIA GPU, install the CUDA build instead - see the README, "GPU support":
+#   pip uninstall torch torchvision torchaudio -y
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
