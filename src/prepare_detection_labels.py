@@ -78,7 +78,7 @@ def main():
     # Create a portable YOLO configuration
     import yaml
 
-    source_config = SOURCE / "data.yaml"
+    source_config = Path("data.yaml")
     destination_config = DESTINATION / "data.yaml"
 
     config = yaml.safe_load(source_config.read_text())

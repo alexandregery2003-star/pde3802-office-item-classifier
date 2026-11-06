@@ -1,0 +1,14 @@
+path: C:\Users\seeta\Downloads\yolo\dataset_clean
+train: train/images
+val: valid/images
+test: test/images
+nc: 8
+names:
+  0: phone
+  1: mouse
+  2: keyboard
+  3: mug
+  4: water_bottle
+  5: notebook
+  6: Pen
+  7: stapler
