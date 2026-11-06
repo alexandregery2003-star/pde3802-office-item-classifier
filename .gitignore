@@ -8,8 +8,3 @@ __pycache__/
 # Training outputs and model weights
 runs/
 *.pt
-
-# Dataset images
-dataset/train/
-dataset/val/
-dataset/test/
