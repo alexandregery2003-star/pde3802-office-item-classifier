@@ -1,8 +1,6 @@
-path: .
 train: train/images
 val: valid/images
 test: test/images
-
 nc: 8
 names:
   0: phone
