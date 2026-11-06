@@ -17,6 +17,7 @@ Examples
   python predict.py --model det.pt --source camera                   # box tracks the item
   python predict.py --model det.pt --classifier cls.pt --source camera
   python predict.py --model cls.pt --source camera                   # fixed guide box
+  python predict.py --model det.pt --source camera --windowed        # small window instead of fullscreen
   python predict.py --model det.pt --source photo.jpg --show
   python predict.py --model cls.pt --source test_images/ --csv results.csv
 """
@@ -27,11 +28,13 @@ import time
 from pathlib import Path
 
 import cv2
+import numpy as np
 from ultralytics import YOLO
 
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 GREEN, RED, WHITE, BLACK, GRAY = (0, 200, 0), (0, 0, 255), (255, 255, 255), (0, 0, 0), (150, 150, 150)
 FONT = cv2.FONT_HERSHEY_SIMPLEX
+WINDOW_NAME = "Office item recogniser"
 
 
 # --------------------------------------------------------------------------- #
@@ -247,6 +250,28 @@ def center_square(frame, roi):
     return frame[y0:y0 + side, x0:x0 + side], (x0, y0, x0 + side, y0 + side)
 
 
+def set_fullscreen(win, on):
+    """Switch an OpenCV window between fullscreen and a normal resizable window."""
+    cv2.setWindowProperty(win, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN if on else cv2.WINDOW_NORMAL)
+
+
+def fit_to_window(img, win):
+    """Scale the picture to fill the window WITHOUT stretching it; black bars fill any leftover space."""
+    try:
+        _, _, ww, wh = cv2.getWindowImageRect(win)
+    except Exception:
+        return img
+    if ww < 50 or wh < 50:                      # window size unknown (e.g. just created)
+        return img
+    h, w = img.shape[:2]
+    scale = min(ww / w, wh / h)
+    nw, nh = max(1, int(w * scale)), max(1, int(h * scale))
+    canvas = np.zeros((wh, ww, 3), np.uint8)
+    y0, x0 = (wh - nh) // 2, (ww - nw) // 2
+    canvas[y0:y0 + nh, x0:x0 + nw] = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_LINEAR)
+    return canvas
+
+
 def run_camera(pipe, args):
     """Live loop. Detector: a box tracks the item. Classifier only: fixed centre guide box."""
     cap = cv2.VideoCapture(args.camera)
@@ -254,7 +279,14 @@ def run_camera(pipe, args):
         sys.exit(f"Could not open camera {args.camera}. Try --camera 1, close other apps "
                  "using the webcam (Zoom/Teams), and check camera permissions.")
 
-    print("Camera running. Keys: [q] quit  [s] save snapshot  [space] freeze/unfreeze  [h] help")
+    # Ask for a sharper picture so fullscreen does not look blurry (the camera uses the closest size it supports)
+    cap.set(cv2.CAP_PROP_FRAME_WIDTH, args.width)
+    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, args.height)
+    cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_NORMAL)
+    fullscreen = not args.windowed
+    if fullscreen:
+        set_fullscreen(WINDOW_NAME, True)
+    print("Camera running. Keys: [q]/[Esc] quit  [f] fullscreen on/off  [s] save snapshot  [space] freeze  [h] help")
     smoother = BoxSmoother(args.smooth)
     preds, others, guide = [], [], None
     frame_no, prev, paused, show_help, shown = 0, time.time(), False, True, None
@@ -302,17 +334,20 @@ def run_camera(pipe, args):
             prev = now
             if show_help:
                 tip = "The box follows the item" if pipe.is_det else "Place ONE item inside the box"
-                draw_text(shown, f"{tip}   [q] quit  [s] save  [space] freeze  [h] hide help", (12, 62), 0.5)
+                draw_text(shown, f"{tip}   [q] quit  [f] fullscreen  [s] save  [space] freeze  [h] hide help", (12, 62), 0.5)
 
         view = shown
         if paused and shown is not None:
             view = shown.copy()
             draw_text(view, "FROZEN - press space to resume", (12, 90), 0.6, (0, 215, 255))
-        cv2.imshow("Office item recogniser", view)
+        cv2.imshow(WINDOW_NAME, fit_to_window(view, WINDOW_NAME))
 
         key = cv2.waitKey(1) & 0xFF
-        if key == ord("q"):
+        if key in (ord("q"), 27):                      # q or Esc
             break
+        elif key == ord("f"):
+            fullscreen = not fullscreen
+            set_fullscreen(WINDOW_NAME, fullscreen)
         elif key == ord(" "):
             paused = not paused
         elif key == ord("h"):
@@ -379,6 +414,9 @@ def main():
     ap.add_argument("--roi", type=float, default=0.7,
                     help="classifier-only camera: guide box size as a fraction of the frame's short side")
     ap.add_argument("--every", type=int, default=1, help="camera: run the model every N frames (raise on slow CPUs)")
+    ap.add_argument("--windowed", action="store_true", help="camera: start in a normal window instead of fullscreen")
+    ap.add_argument("--width", type=int, default=1280, help="camera: requested picture width (default 1280)")
+    ap.add_argument("--height", type=int, default=720, help="camera: requested picture height (default 720)")
     ap.add_argument("--csv", default=None, help="image mode: save results to this CSV file")
     ap.add_argument("--show", action="store_true", help="image mode: display each image with its prediction")
     args = ap.parse_args()
