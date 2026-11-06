@@ -67,7 +67,30 @@ After extraction, the dataset should follow this directory structure:
 
 The image files are not included in the evaluation branch because of their size.
 
-The original image sources, collection procedure and redistribution permissions have not yet been confirmed. These details should be added once they have been verified with the dataset contributor.
+The original image sources can be accessed below:
+1. Phone
+https://universe.roboflow.com/exam-detection-a9bsf/mobile-phone-detection-mtsje/browse?queryText=&pageSize=100&startingIndex=0&browseQuery=true 
+
+2. computer mouse
+https://universe.roboflow.com/kesiana-meco/computer-mouse/dataset/1
+
+3. keyboard
+https://universe.roboflow.com/bbyboi/keyboard-model-oz902/dataset/1
+
+4. mug
+https://universe.roboflow.com/z-jeans-pig/mug-yccpd/dataset/1
+
+5. water bottle
+https://universe.roboflow.com/yolotest-lafak/bottle-xlz1z/dataset/11
+
+6. notebook
+https://universe.roboflow.com/m-shakoor/notebook-kwmrd/dataset/1
+
+7. pen
+https://universe.roboflow.com/sown/pen-pfrzk/dataset/2
+
+8. Stapler
+https://universe.roboflow.com/irfan-zl4q8/stapler-80pah/dataset/4
 
 ## 5. Annotation Format
 
