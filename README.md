@@ -243,6 +243,8 @@ pde3802-office-item-classifier/
 ├── DATASET_CARD.md
 ├── requirements.txt
 ├── data.yaml           <-- Data configuration file (points to dataset folders)
+├── main.py               <-- Main execution script
+├── Predict.py            <-- Prediction script (image & webcam)
 ├── dataset/              
 │   ├── train/
 │   │   ├── images/
@@ -257,7 +259,6 @@ pde3802-office-item-classifier/
 ├── models/
 │   └── best.pt
 ├── src/
-│   ├── predict.py        
 │   ├── evaluate.py
 │   └── prepare_detection_labels.py
 ├── results/
