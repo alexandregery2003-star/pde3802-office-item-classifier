@@ -123,7 +123,7 @@ The preparation script can be run from the project root:
 
     python src/prepare_detection_labels.py
 
-It generates the `dataset_clean/` directory and updates the `config.yaml` file located in the project root.
+It generates the `dataset_clean/` directory and updates the `data.yaml` file located in the project root.
 
 The original dataset configuration refers to `./val/images`, while the extracted validation folder is named `valid`. The cleaned configuration uses the correct path.
 

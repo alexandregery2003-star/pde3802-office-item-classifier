@@ -242,7 +242,7 @@ pde3802-office-item-classifier/
 ├── README.md
 ├── DATASET_CARD.md
 ├── requirements.txt
-├── config.yaml           <-- Data configuration file (points to dataset folders)
+├── data.yaml           <-- Data configuration file (points to dataset folders)
 ├── dataset/              
 │   ├── train/
 │   │   ├── images/

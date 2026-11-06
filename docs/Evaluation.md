@@ -153,7 +153,7 @@ From the project root, run the dataset preparation script:
 
 To reproduce the object-detection evaluation:
 
-    yolo detect val model=models/best.pt data=config.yaml split=test imgsz=640 batch=8 device=cpu plots=True
+    yolo detect val model=models/best.pt data=data.yaml split=test imgsz=640 batch=8 device=cpu plots=True
 
 To calculate classification accuracy, macro-F1 and the confusion matrix:
 
