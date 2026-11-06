@@ -67,7 +67,7 @@ After extraction, the dataset should follow this directory structure:
 
 The image files are not included in the evaluation branch because of their size.
 
-The original image sources can be found here:
+The original image sources can be accessed below:
 1. Phone
 https://universe.roboflow.com/exam-detection-a9bsf/mobile-phone-detection-mtsje/browse?queryText=&pageSize=100&startingIndex=0&browseQuery=true 
 

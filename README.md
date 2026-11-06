@@ -105,18 +105,11 @@ The evaluated model is YOLOv8n, trained for 50 epochs.
 
 The selected weights are from Farish's `detect_50ep` training run.
 
-The model file should be placed at:
+The trained model is included at:
 
     models/best.pt
 
-The weights are not stored on the evaluation branch because `.pt` files are excluded by `.gitignore`.
-
-To obtain the exact evaluated weights from Farish's GitHub branch, run the following from the repository root after cloning and fetching the remote branches:
-
-    git fetch origin
-    git show origin/Yolo-V8:runs/detect/detect_50ep/weights/best.pt > models/best.pt
-
-The model can then be used without retraining.
+The trained weights are included in the repository. No separate model download or retraining is needed to run predictions.
 
 ## Running Predictions
 
@@ -210,7 +203,7 @@ For the full methodology and per-class results, see `docs/EVALUATION.md`.
     └── docs/
         └── EVALUATION.md
 
-The dataset images, cleaned dataset and selected model weights are not committed to the evaluation branch. They must be obtained separately as described above.
+The dataset images and cleaned dataset are excluded from Git because of their size. The trained model is included in models/best.pt.
 
 ## Troubleshooting
 
