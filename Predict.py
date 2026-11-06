@@ -36,9 +36,6 @@ FONT = cv2.FONT_HERSHEY_SIMPLEX
 WINDOW_NAME = "Office item recogniser"
 
 
-# --------------------------------------------------------------------------- #
-# Loading models
-# --------------------------------------------------------------------------- #
 def find_latest_weights():
     """Return the most recently trained best.pt under ./runs, or None."""
     found = sorted(Path("runs").glob("**/weights/best.pt"), key=lambda p: p.stat().st_mtime)
@@ -56,9 +53,7 @@ def load_model(weights):
         sys.exit(f"Could not load model '{weights}': {e}")
 
 
-# --------------------------------------------------------------------------- #
-# Prediction pipeline
-# --------------------------------------------------------------------------- #
+
 def crop_with_pad(frame, box, pad=0.10):
     """Crop a box (x1,y1,x2,y2) out of the frame with a little context; None if too small."""
     h, w = frame.shape[:2]
@@ -150,9 +145,7 @@ class BoxSmoother:
         return self.box
 
 
-# --------------------------------------------------------------------------- #
-# Drawing helpers
-# --------------------------------------------------------------------------- #
+
 def draw_text(img, text, org, scale=0.7, color=WHITE, thick=2):
     """Text with a dark outline so it stays readable on any background."""
     cv2.putText(img, text, org, FONT, scale, BLACK, thick + 2, cv2.LINE_AA)
@@ -183,9 +176,7 @@ def draw_result(img, preds, label, conf, min_conf):
     return img
 
 
-# --------------------------------------------------------------------------- #
-# Image mode
-# --------------------------------------------------------------------------- #
+
 def collect_images(sources):
     """Expand files/folders into a list of image paths."""
     files = []
@@ -238,9 +229,7 @@ def run_images(pipe, files, args, show=False):
         print(f"Saved results to {args.csv}")
 
 
-# --------------------------------------------------------------------------- #
-# Camera mode
-# --------------------------------------------------------------------------- #
+
 def center_square(frame, roi):
     """Centre square of the frame (side = roi * short side) and its corner coordinates."""
     h, w = frame.shape[:2]
@@ -359,9 +348,7 @@ def run_camera(pipe, args):
     cv2.destroyAllWindows()
 
 
-# --------------------------------------------------------------------------- #
-# Interactive menu (used when --source is not given)
-# --------------------------------------------------------------------------- #
+
 def pick_files():
     """Open a file-picker window; fall back to typing a path if no GUI is available."""
     try:
@@ -389,7 +376,7 @@ def interactive(pipe, args):
         run_camera(pipe, args)
 
 
-# --------------------------------------------------------------------------- #
+
 def main():
     ap = argparse.ArgumentParser(description="Office item recogniser (image file(s) or camera)")
     ap.add_argument("--model", default=None,
