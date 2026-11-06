@@ -8,3 +8,9 @@ __pycache__/
 # Training outputs and model weights
 runs/
 *.pt
+
+dataset/test/
+dataset/train/
+dataset/valid/
+
+dataset_clean/
