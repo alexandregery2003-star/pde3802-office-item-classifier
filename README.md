@@ -1,4 +1,3 @@
-
 # PDE3802 – Office Item Recognition
 
 ## Project Overview
@@ -22,7 +21,7 @@ The model recognises eight classes:
 7. Pen
 8. Stapler
 
-The class order follows the dataset's YOLO annotation IDs, numbered 0–7.
+The class order follows the dataset's YOLO annotation IDs, numbered 0–7. The trained model uses `water_bottle` and `Pen` for classes 4 and 6.
 
 ## Technologies Used
 
@@ -35,7 +34,7 @@ The class order follows the dataset's YOLO annotation IDs, numbered 0–7.
 - Matplotlib
 - Pillow
 
-The model was trained for 50 epochs using 640 × 640 images. Evaluation and integration testing were performed using Python 3.9.6 and Ultralytics 8.4.192.
+The model was trained for 50 epochs using 640 × 640 images.
 
 ## Dataset
 
@@ -46,108 +45,154 @@ The dataset contains 12,311 images across three splits:
 | Training | 10,242 |
 | Validation | 1,339 |
 | Testing | 730 |
+| **Total** | **12,311** |
 
 Dataset download:
 
 https://drive.google.com/file/d/1F8jOC3yX3VuVT5gIt0kXsKPX5YfeZYSG/view?usp=sharing
 
-Download and extract the dataset, then place its folders inside `dataset/`:
+Download and extract the dataset into the `dataset/` folder.
 
-    dataset/
-      data.yaml
-      train/
-        images/
-        labels/
-      valid/
-        images/
-        labels/
-      test/
-        images/
-        labels/
+Expected structure:
 
-The dataset contains some segmentation annotations mixed with detection labels. The preprocessing script converts these polygons into bounding boxes and saves a separate cleaned dataset.
+```text
+dataset/
+├── data.yaml
+├── train/
+│   ├── images/
+│   └── labels/
+├── valid/
+│   ├── images/
+│   └── labels/
+└── test/
+    ├── images/
+    └── labels/
+```
 
-Run:
+Some annotations contain segmentation polygons rather than detection bounding boxes.
 
-    python src/prepare_detection_labels.py
+The preprocessing script converts these annotations into YOLO bounding-box format while preserving the original dataset.
 
-This generates `dataset_clean/` and its YOLO configuration file.
+Run from the repository root:
+
+```bash
+python src/prepare_detection_labels.py
+```
+
+This generates the `dataset_clean/` folder and its configuration file.
+
+For dataset sources, class distribution and annotation details, see `DATASET_CARD.md`.
 
 ## Installation
 
 Clone the repository:
 
-    git clone https://github.com/alexandregery2003-star/pde3802-office-item-classifier.git
-
-Open the project folder:
-
-    cd pde3802-office-item-classifier
+```bash
+git clone https://github.com/alexandregery2003-star/pde3802-office-item-classifier.git
+cd pde3802-office-item-classifier
+```
 
 Create a Python virtual environment:
 
-    python3 -m venv .venv
+```bash
+python3 -m venv .venv
+```
 
 Activate it on macOS or Linux:
 
-    source .venv/bin/activate
+```bash
+source .venv/bin/activate
+```
 
 On Windows:
 
-    .venv\Scripts\activate
+```powershell
+.venv\Scripts\activate
+```
 
-Install the dependencies:
+Install the required packages:
 
-    pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
 ## Trained Model
 
-The evaluated model is YOLOv8n, trained for 50 epochs.
+The project uses a YOLOv8n object-detection model trained for 50 epochs.
 
-The selected weights are from Farish's `detect_50ep` training run.
+The selected weights come from Farish's `detect_50ep` training run.
 
-The trained model is included at:
+The trained model is included in the repository:
 
-    models/best.pt
+```text
+models/best.pt
+```
 
-The trained weights are included in the repository. No separate model download or retraining is needed to run predictions.
+The model can be used for predictions without retraining.
 
 ## Running Predictions
 
+All commands below should be run from the repository root.
+
 ### Image Prediction
 
-Run:
+To recognise an object in an image:
 
-    python src/predict.py --model models/best.pt --source path/to/image.jpg
+```bash
+python src/predict.py --model models/best.pt --source path/to/image.jpg
+```
 
-Replace `path/to/image.jpg` with the actual image path.
+Replace `path/to/image.jpg` with an actual image path.
 
-To export predictions to CSV:
+To save predictions to a CSV file:
 
-    python src/predict.py --model models/best.pt --source path/to/image.jpg --csv results/predictions.csv
+```bash
+python src/predict.py --model models/best.pt --source path/to/image.jpg --csv results/predictions.csv
+```
 
-### Webcam Prediction
+### Live Camera Prediction
 
-Run:
+To open the camera in windowed mode:
 
-    python src/predict.py --model models/best.pt --source camera
+```bash
+python src/predict.py --model models/best.pt --source camera --windowed
+```
 
-The application opens the webcam and displays the detected object, its confidence score and a bounding box.
+To start in fullscreen mode:
 
-Press `q` to exit the camera window.
+```bash
+python src/predict.py --model models/best.pt --source camera
+```
 
-The interface also supports confidence thresholds, bounding-box smoothing and optional display of additional detected objects.
+The application displays the detected object's name, confidence score and bounding box.
 
-For all available options:
+Camera controls:
 
-    python src/predict.py --help
+| Key | Action |
+|---|---|
+| Q or Esc | Close the camera |
+| F | Toggle fullscreen |
+| S | Save a snapshot |
+| Space | Freeze or resume |
+| H | Show or hide help |
+
+The program also supports confidence thresholds, bounding-box smoothing and optional display of additional detected objects.
+
+To see all available options:
+
+```bash
+python src/predict.py --help
+```
 
 ## Model Evaluation
 
-Evaluation was conducted using the held-out test split.
+Evaluation was performed using the held-out test split.
 
 ### Object Detection Results
 
-The full cleaned test set contained 730 images and 1,052 annotated objects.
+The complete cleaned test set contains 730 images and 1,052 annotated objects.
+
+The recorded detection results are:
 
 | Metric | Result |
 |---|---:|
@@ -156,74 +201,87 @@ The full cleaned test set contained 730 images and 1,052 annotated objects.
 | mAP@0.5 | 79.3% |
 | mAP@0.5:0.95 | 61.1% |
 
-To reproduce the detection evaluation:
+To reproduce the detection evaluation after preparing the cleaned dataset:
 
-    yolo detect val model=models/best.pt data=dataset_clean/data.yaml split=test imgsz=640 batch=8 device=cpu plots=True
+```bash
+yolo detect val model=models/best.pt data=dataset_clean/data.yaml split=test imgsz=640 batch=8 device=cpu plots=True
+```
 
 ### Single-Object Classification Results
 
-A separate image-level evaluation was performed on the 599 test images containing exactly one annotated object.
+A separate image-level evaluation was performed on 599 test images containing exactly one annotated object.
 
 | Metric | Result |
 |---|---:|
 | Classification accuracy | 96.66% |
 | Macro-F1 | 92.85% |
 
-These results were calculated using the highest-confidence detection as the image-level prediction. Images without a detection were counted as incorrect.
+These results were calculated by comparing the highest-confidence detected class with the annotated class.
 
-To reproduce the classification evaluation:
+Images with no detection were counted as incorrect.
 
-    python src/evaluate.py
+To reproduce this evaluation:
 
-The confusion matrix is available at:
+```bash
+python src/evaluate.py
+```
 
-    results/classification/confusion_matrix.png
+The generated confusion matrix is saved to:
 
-These classification results apply only to the 599-image single-object subset. They should not be interpreted as overall detection accuracy.
+```text
+results/classification/confusion_matrix.png
+```
+
+The 96.66% accuracy applies only to the selected single-object subset. It is not the overall object-detection accuracy.
 
 For the full methodology and per-class results, see `docs/EVALUATION.md`.
 
 ## Project Structure
 
-    pde3802-office-item-classifier/
-    ├── README.md
-    ├── DATASET_CARD.md
-    ├── requirements.txt
-    ├── dataset/
-    │   └── data.yaml
-    ├── models/
-    ├── src/
-    │   ├── train.py
-    │   ├── predict.py
-    │   ├── evaluate.py
-    │   └── prepare_detection_labels.py
-    ├── results/
-    │   └── classification/
-    │       └── confusion_matrix.png
-    └── docs/
-        └── EVALUATION.md
+```text
+pde3802-office-item-classifier/
+├── README.md
+├── DATASET_CARD.md
+├── requirements.txt
+├── dataset/
+│   └── data.yaml
+├── dataset_clean/
+├── models/
+│   └── best.pt
+├── src/
+│   ├── train.py
+│   ├── predict.py
+│   ├── evaluate.py
+│   └── prepare_detection_labels.py
+├── results/
+│   └── classification/
+└── docs/
+    └── EVALUATION.md
+```
 
-The dataset images and cleaned dataset are excluded from Git because of their size. The trained model is included in models/best.pt.
+The source dataset images and cleaned dataset are excluded from Git because of their size. The trained model is included in `models/best.pt`.
 
 ## Troubleshooting
 
-**Model file not found:** Confirm that `models/best.pt` exists and that commands are being run from the repository root.
+**Model file not found:** Confirm that `models/best.pt` exists and that you are running commands from the repository root.
 
-**Dataset path error:** Ensure that `dataset/` contains the `train`, `valid` and `test` directories. Run the preprocessing script before evaluation.
+**Dataset path error:** Check that the extracted dataset contains `train`, `valid` and `test` directories. Run the preprocessing script to generate the cleaned configuration.
 
-**Camera does not open:** Check that the computer has a webcam and that the terminal or Python application has permission to access it.
+**Camera does not open:** Check camera permissions and close other applications that may be using the webcam.
 
 **Missing Python packages:** Activate the virtual environment and run `pip install -r requirements.txt`.
 
-**Incorrect class names:** Use the provided dataset and trained model together. Their class IDs must follow the same order.
+**Incorrect class names:** Ensure the dataset annotation IDs follow the eight-class order used by the trained model.
 
 ## Limitations
 
 The software performs object recognition but does not control a physical robot.
 
-Performance differs between object classes, particularly mice and notebooks. The dataset is also imbalanced. A SHA-256 comparison of all 12,311 images found no exact duplicates between the training, validation and test sets. However, visually similar images, resized copies and augmented versions of the same original image have not yet been checked.
+Model performance varies between classes. Mice and notebooks show weaker results in parts of the evaluation, and the dataset is imbalanced.
 
-Further testing with new images and different environments would be needed to establish how well the model generalises.
+A SHA-256 comparison of the 12,311 images found no exact duplicates between the training, validation and test splits. However, visually similar images, resized copies and augmented versions of the same original image have not been fully checked.
+
+Further testing with independently collected office images and different lighting conditions would help assess how well the model generalises.
 
 ## Group Contributions
 
