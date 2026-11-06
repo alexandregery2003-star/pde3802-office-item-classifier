@@ -1,4 +1,4 @@
-path: C:/Users/seeta/Downloads/yolo/datasetGrouped/datasetGrouped
+path: C:/Users/seeta/Downloads/yolo/dataset
 train: train/images
 val: valid/images
 test: test/images
