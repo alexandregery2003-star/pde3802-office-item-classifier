@@ -1,3 +1,25 @@
+"""
+Office-item recogniser: ONE item at a time, from image file(s) or a live camera.
+
+Two kinds of model are supported (the script detects which one you give it):
+
+  * DETECTION model (yolov8n.pt-style, trained on your boxes)
+        -> a box FOLLOWS the item around the camera view, labelled with class + confidence.
+  * CLASSIFICATION model (yolov8n-cls.pt-style, trained on cropped items)
+        -> a fixed guide box in the centre; place the item inside it.
+
+Best of both: pass a detector with --model (finds/tracks the item) and a classifier with
+--classifier (names it from the cropped item).
+
+Examples
+--------
+  python predict.py                                                  # interactive menu
+  python predict.py --model det.pt --source camera                   # box tracks the item
+  python predict.py --model det.pt --classifier cls.pt --source camera
+  python predict.py --model det.pt --source camera --windowed        # small window instead of fullscreen
+  python predict.py --model det.pt --source photo.jpg --show
+  python predict.py --model cls.pt --source test_images/ --csv results.csv
+"""
 import argparse
 import csv
 import sys
